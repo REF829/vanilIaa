@@ -1,0 +1,29 @@
+local id = "130264270502525"
+local player = game.Players.LocalPlayer
+local tcs = game.TextChatService
+local char = player.Character
+local tc = tcs.TextChannels
+local channel = tc.RBXGeneral
+channel:SendAsync("-gh "..id)
+task.wait(2)
+local accessoryy = char["Accessory (Laser Gun)"]
+local accessory = accessoryy.Handle
+local tool = Instance.new("Tool")
+tool.Parent = player.Backpack
+tool.Name = "Gun"
+local importantfortool = Instance.new("Part")
+importantfortool.Name = "Handle"
+importantfortool.Parent = tool
+importantfortool.Transparency = 1
+importantfortool.CanCollide = false
+task.wait(1)
+accessory.AccessoryWeld:Destroy()
+while game.RunService.PreSimulation:Wait() do
+if tool.Parent == char then
+local holdpoint = char["Right Arm"].CFrame * CFrame.new(0, 0, 2) * CFrame.Angles(math.rad(90), 0, 0)
+accessory:PivotTo(holdpoint)
+else
+accessory:PivotTo(CFrame.new(0, 500, 0))
+end
+accessory.AssemblyLinearVelocity = Vector3.new(accessory.AssemblyLinearVelocity.X,340000,accessory.AssemblyLinearVelocity.Z)
+end
