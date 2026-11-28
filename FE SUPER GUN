@@ -4,7 +4,9 @@ local tcs = game.TextChatService
 local char = player.Character
 local tc = tcs.TextChannels
 local channel = tc.RBXGeneral
+if not char:FindFirstChild("Accessory (Laser Gun)") then
 channel:SendAsync("-gh "..id)
+end
 task.wait(2)
 local accessoryy = char["Accessory (Laser Gun)"]
 local accessory = accessoryy.Handle
@@ -21,12 +23,12 @@ accessory.AccessoryWeld:Destroy()
 task.wait(.5)
 channel:SendAsync("-net")
 task.wait(1)
-while game.RunService.PreSimulation:Wait() do
+while game.RunService.RenderStepped:Wait() do
 if tool.Parent == char then
 local holdpoint = char["Right Arm"].CFrame * CFrame.new(0, -1.25, -.5) * CFrame.Angles(0, math.rad(-90), math.rad(47.5))
 accessory:PivotTo(holdpoint)
 else
-accessory:PivotTo(CFrame.new(0, 500, 0))
+accessory:PivotTo(CFrame.new(0, -480, 0))
 end
 accessory.AssemblyLinearVelocity = Vector3.zero
 end
