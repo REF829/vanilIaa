@@ -1,0 +1,23 @@
+local sentence0 = "Dear Roblox,"
+local sentence1 = "i hope both sides of your pillow are warm, your blanket is somehow too short and too heavy at the same time, your phone charger only works if you hold it at a very specific angle while not breathing,"
+local sentence2 = "your Wi-Fi disconnects at 99% every single time, your socks get wet for no clear reason, your sleeve slides down whenever you wash your hands, your alarm goes off but you're still exhausted,"
+local sentence3 = "autocorrect embarrasses you in front of the exact people you didn't want to embarrass yourself in front of, your headphones only work in one ear unless you twist the wire just right,"
+local sentence4 = "every chair you sit on makes a noise in a silent room, your favorite song always gets interrupted by an ad, your food is always slightly too hot or slightly too cold,"
+local sentence5 = "you hit every red light when you're already late, you forget why you walked into a room,"
+local sentence6 = "you hit every red light when you're already late, you forget why you walked into a room, your pen runs out of ink mid-sentence, your screen brightness is never right no matter how much you adjust it,"
+local sentence7 = "your shoelace comes undone right after you tie it, your phone battery jumps from 20% to 1% in seconds."
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence0)
+task.wait(2.5)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence1)
+task.wait(2.5)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence2)
+task.wait(2.5)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence3)
+task.wait(2.5)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence4)
+task.wait(2.5)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence5)
+task.wait(2.5)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence6)
+task.wait(2.5)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync(sentence7)
