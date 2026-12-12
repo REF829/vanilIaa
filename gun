@@ -1,0 +1,73 @@
+local id = "130264270502525"
+local player = game.Players.LocalPlayer
+local tcs = game.TextChatService
+local char = player.Character
+local tc = tcs.TextChannels
+local channel = tc.RBXGeneral
+local arm = char["Right Arm"]
+local arm2 = char["Left Arm"]
+local torso = char.Torso
+local send = function(msg)
+    channel:SendAsync(msg)
+end
+if not char:FindFirstChild("Accessory (Laser Gun)") then
+    send("-gh "..id)
+end
+local gunny = char:WaitForChild("Accessory (Laser Gun)")
+local gun = gunny.Handle
+gun.AccessoryWeld:Destroy()
+torso["Right Shoulder"]:Destroy()
+torso["Left Shoulder"]:Destroy()
+local weld1 = Instance.new("Weld")
+weld1.Parent = gun
+weld1.Part0 = gun
+weld1.Part1 = arm
+weld1.C0 = weld1.C0 * CFrame.Angles(math.rad(45), 0, 0)
+weld1.C0 = weld1.C0 * CFrame.Angles(0, math.rad(80), 0)
+weld1.C0 = weld1.C0 * CFrame.Angles(0, 0, math.rad(-41))
+weld1.C0 = weld1.C0 * CFrame.new(0, 0, .75)
+weld1.C0 = weld1.C0 * CFrame.new(0, 1.25, 0)
+local weld2 = Instance.new("Weld")
+weld2.Parent = arm
+weld2.Part0 = arm
+weld2.Part1 = torso
+weld2.C0 = weld2.C0 * CFrame.new(-1, -.75, -.5)
+weld2.C0 = weld2.C0 * CFrame.Angles(math.rad(-45), math.rad(-70), 0)
+local weld3 = Instance.new("Weld")
+weld3.Parent = arm2
+weld3.Part0 = arm2
+weld3.Part1 = torso
+weld3.C0 = weld3.C0 * CFrame.new(1.5, .5, 0)
+weld3.C0 = weld3.C0 * CFrame.Angles(math.rad(-35), math.rad(20), 0)
+send("-net")
+game.UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if input.KeyCode == Enum.KeyCode.Q then
+        weld1.C0 = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0)
+        weld1.C0 = weld1.C0 * CFrame.Angles(math.rad(45), 0, 0)
+        weld1.C0 = weld1.C0 * CFrame.Angles(0, math.rad(80), 0)
+        weld1.C0 = weld1.C0 * CFrame.Angles(0, 0, math.rad(-41))
+        weld1.C0 = weld1.C0 * CFrame.new(0, 0, .75)
+        weld1.C0 = weld1.C0 * CFrame.new(0, 1.25, 0)
+        weld2.C0 = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0)
+        weld2.C0 = weld2.C0 * CFrame.new(-1, -.75, -.5)
+        weld2.C0 = weld2.C0 * CFrame.Angles(math.rad(-45), math.rad(-70), 0)
+		weld3.C0 = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0)
+        weld3.C0 = weld3.C0 * CFrame.new(1.5, .5, 0)
+        weld3.C0 = weld3.C0 * CFrame.Angles(math.rad(-35), math.rad(20), 0)
+	end
+    if input.KeyCode == Enum.KeyCode.E then
+		weld1.C0 = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0)
+        weld1.C0 = weld1.C0 * CFrame.Angles(0, 0, math.rad(-49))
+        weld1.C0 = weld1.C0 * CFrame.Angles(0, math.rad(90), 0)
+        weld1.C0 = weld1.C0 * CFrame.Angles(0, 0, math.rad(-25))
+        weld1.C0 = weld1.C0 * CFrame.new(0, 0, .75)
+        weld1.C0 = weld1.C0 * CFrame.new(0, 1.25, 0)
+        weld2.C0 = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0)
+        weld2.C0 = weld2.C0 * CFrame.new(-1.5, 1.25, .5)
+        weld2.C0 = weld2.C0 * CFrame.Angles(math.rad(-90), math.rad(-25), 0)
+        weld3.C0 = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0)
+        weld3.C0 = weld3.C0 * CFrame.new(1.5, 2.5, .5)
+        weld3.C0 = weld3.C0 * CFrame.Angles(math.rad(-90), math.rad(25), 0)
+    end
+end)
