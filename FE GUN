@@ -1,2 +1,2 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/REF829/vanilIaa/refs/heads/main/gelatek"))()
 loadstring(game:HttpGet("https://raw.githubusercontent.com/REF829/vanilIaa/refs/heads/main/gun"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/REF829/vanilIaa/refs/heads/main/gelatek"))()
